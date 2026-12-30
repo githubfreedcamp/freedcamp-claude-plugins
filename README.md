@@ -1,6 +1,6 @@
 # Freedcamp plugin
 
-Plugin name: `freedcamp` (shown as "Freedcamp") · Version: 1.2.1
+Plugin name: `freedcamp` (shown as "Freedcamp") · Version: 1.2.2
 
 Use Claude to work with Freedcamp projects by name, get task and notification updates, and open an interactive dashboard for your day. The plugin connects to your account through Freedcamp's MCP service; it does not require you to look up project or user IDs.
 
@@ -26,14 +26,14 @@ The plugin registers the Freedcamp MCP server at `https://mcp.freedcamp.com/mcp`
 
 ## What Claude can change in your Freedcamp account
 
-The plugin connects Claude to the Freedcamp server. That server does more than read: its tools act in your real Freedcamp account with your permissions, including tools the skill and dashboard never use. The kinds of actions are:
+The plugin connects Claude to the Freedcamp server. That server does more than read: its tools act in your real Freedcamp account with your permissions. The kinds of actions are:
 
 - **Create and edit:** projects, task lists, tasks, discussions, milestones, issues, wiki pages, calendar events, time entries, files, CRM tasks and calls. Claude can also change your profile name, time zone and avatar, and mark notifications read.
 - **Send to other people:** comments, discussions, new items and assignments are visible to your teammates, and Freedcamp may notify them by email or in the app.
 - **Delete:** tasks, comments, discussions, milestones, issues, wiki pages, events, time entries, files, task lists, and whole projects with everything in them. Deletes cannot be undone.
 - **Change who has access:** create a project and invite people to it by email with a role, accept or decline an invitation for you, remove you from a project, move a project to another group, and turn an app on or off for every member of a project.
 
-Claude asks you to confirm the exact item before it deletes anything or changes who has access. Claude also asks for your approval before it uses a Freedcamp tool, unless you chose to always allow that tool. The plugin cannot change your password or sign-in settings.
+These tools act as soon as they are called. The Freedcamp server does not ask you first, and a delete has no undo. The plugin's instructions tell Claude to name the exact item and wait for your yes before it deletes something or changes who has access. That is an instruction to Claude, not a lock in the tools, so read what Claude is about to do. Whether you see an approval prompt before a tool call depends on your Claude permission settings. On the dashboard page, once you allow the Freedcamp connection, the page's buttons call Freedcamp tools without another prompt.
 
 ## What the plugin does
 
@@ -72,10 +72,11 @@ If the interactive Artifact page is unavailable, the skill can use a static dash
 
 ## Data and permissions
 
-- Freedcamp data is read and written through the configured Freedcamp MCP server. The plugin does not send account data to another service.
-- Claude may use task text and recent comments to draft replies or day plans. Draft text is generated only when you ask for it and is not posted automatically.
+- Freedcamp data moves between Claude and the Freedcamp MCP server at `https://mcp.freedcamp.com/mcp`. Claude processes what it reads there as part of your conversation. The plugin has no server of its own.
+- When you press a Claude button on the dashboard, the page sends the related Freedcamp content to Claude: task text and recent comments for drafts and day plans, and a project's items for Analyze, Organize and Create. A drafted reply goes into the reply box and is posted when you press **Post reply**.
+- The live dashboard is a Claude artifact page, and it keeps your model choice in the browser. The static fallback is a file with a copy of your tasks and notifications in it, so anyone you give the file to can read them.
 - Writes such as task creation or updates, comments, task completion, and applied due dates affect your real Freedcamp account.
-- The dashboard requests only the tools it needs: current session, tasks, task details, notifications, status and task updates, comments, and, for Analyze project, reading milestones, issues, discussions, wiki pages, time, events and project notifications, and, for Create project, creating a project, task lists, tasks, milestones, discussions, issues, wiki pages, and events.
+- The dashboard page declares 23 Freedcamp tools. 12 read: the current session, tasks, one task, notifications, project notifications, task lists, milestones, issues, discussions, wiki pages, time entries and events. 11 write: update a task, update a status, add a comment, and create a project, task list, task, milestone, discussion, issue, wiki page and event. It declares no delete tool. In chat, outside the dashboard, Claude can call every tool the Freedcamp server offers.
 
 ## Repository contents
 
