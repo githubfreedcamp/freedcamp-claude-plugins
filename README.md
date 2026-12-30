@@ -1,4 +1,6 @@
-# Freedcamp Live Dashboard for Claude
+# Freedcamp plugin
+
+Plugin name: `freedcamp` (shown as "Freedcamp") · Version: 1.2.1
 
 Use Claude to work with Freedcamp projects by name, get task and notification updates, and open an interactive dashboard for your day. The plugin connects to your account through Freedcamp's MCP service; it does not require you to look up project or user IDs.
 
@@ -8,19 +10,30 @@ Use Claude to work with Freedcamp projects by name, get task and notification up
 
 1. Open **Customize → Plugins**.
 2. Choose **Add → Add marketplace** and enter `githubfreedcamp/freedcamp-claude-plugins`.
-3. Install **Freedcamp Live Dashboard**.
+3. Install **Freedcamp**.
 4. Connect to Freedcamp when Claude prompts you on first use.
 
 ### Claude Code
 
 ```text
 /plugin marketplace add githubfreedcamp/freedcamp-claude-plugins
-/plugin install freedcamp-assistant@freedcamp
+/plugin install freedcamp@freedcamp
 ```
 
 To get updates later, run `/plugin marketplace update freedcamp`.
 
 The plugin registers the Freedcamp MCP server at `https://mcp.freedcamp.com/mcp`. You must authenticate with Freedcamp and approve the requested tool or page permissions when prompted.
+
+## What Claude can change in your Freedcamp account
+
+The plugin connects Claude to the Freedcamp server. That server does more than read: its tools act in your real Freedcamp account with your permissions, including tools the skill and dashboard never use. The kinds of actions are:
+
+- **Create and edit:** projects, task lists, tasks, discussions, milestones, issues, wiki pages, calendar events, time entries, files, CRM tasks and calls. Claude can also change your profile name, time zone and avatar, and mark notifications read.
+- **Send to other people:** comments, discussions, new items and assignments are visible to your teammates, and Freedcamp may notify them by email or in the app.
+- **Delete:** tasks, comments, discussions, milestones, issues, wiki pages, events, time entries, files, task lists, and whole projects with everything in them. Deletes cannot be undone.
+- **Change who has access:** create a project and invite people to it by email with a role, accept or decline an invitation for you, remove you from a project, move a project to another group, and turn an app on or off for every member of a project.
+
+Claude asks you to confirm the exact item before it deletes anything or changes who has access. Claude also asks for your approval before it uses a Freedcamp tool, unless you chose to always allow that tool. The plugin cannot change your password or sign-in settings.
 
 ## What the plugin does
 

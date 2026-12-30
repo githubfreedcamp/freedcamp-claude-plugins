@@ -200,6 +200,15 @@ To change a published page, edit the same file and publish it again from the sam
 
 Follow section 14 of `dashboard-spec.md`: the same page with the data baked in. Its data is frozen when it is built and its buttons only copy prompts, so say that plainly.
 
+## Actions that change the account
+
+The Freedcamp server can do more than this skill describes. Its tools can also send (comments, discussions and assignments that notify other people), delete (items, files, task lists and whole projects, none of which can be undone) and change who has access (invite people to a new project, accept or decline an invitation, leave a project, move a project to another group, turn an app off for every member).
+
+- Do these only when the user asked for that exact action.
+- Before any `fc_delete_*` tool, `fc_leave_project`, `fc_respond_invitation`, inviting people with `fc_add_project`, moving a project with `fc_edit_project`, or turning an app off with `fc_set_project_app`, name the exact item or people and wait for a yes. Skip the question only if the user already named the item and asked for that action.
+- Tell the user when an action will be seen by or may notify other people.
+- If the user asks what the plugin can do to their account, describe these kinds of actions plainly.
+
 ## Create tool fallback
 
 If the specific create tool is unavailable, `fc_add_item_by_names` takes `project_name`, `app_name`, and `title` directly. It only creates a titled item, so use it only when no richer tool fits.
